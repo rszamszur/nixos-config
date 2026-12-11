@@ -19,6 +19,7 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    hyprsplit.url = "github:shezdy/hyprsplit";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +45,7 @@
       nix-utils,
       home-manager,
       home-manager-unstable,
+      hyprsplit,
       sops-nix,
       comin,
       zen-browser,
@@ -77,6 +79,7 @@
           };
           overlayAttrs = {
             inherit (config.packages) rcu b3;
+            inherit (inputs.hyprsplit.packages.${system}) hyprsplitlua;
             nix-utils = nix-utils.lib;
             zen-browser = zen-browser.packages.${system}.default;
             zen-browser-unwrapped = zen-browser.packages.${system}.zen-browser-unwrapped;
@@ -119,7 +122,6 @@
           };
         };
         overlays = {
-          hyprland = import ./overlays/hyprland.nix;
           poetry2nix = import ./overlays/poetry2nix.nix;
           ncps = import ./overlays/ncps.nix;
         };
@@ -162,7 +164,6 @@
               {
                 nixpkgs.overlays = [
                   self.overlays.default
-                  self.overlays.hyprland
                 ];
               }
               ./hosts/draugr/hardware-configuration.nix
