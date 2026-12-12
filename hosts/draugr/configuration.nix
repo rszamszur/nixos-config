@@ -104,6 +104,7 @@
       pkgs.k9s
       pkgs.coder-mainline
       pkgs.my-portfolio
+      pkgs.fastapi-mvc
     ];
   };
   my.vim.enable = true;

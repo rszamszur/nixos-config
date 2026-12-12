@@ -32,6 +32,7 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    fastapi-mvc.url = "github:fastapi-mvc/fastapi-mvc";
     flake-parts.url = "github:hercules-ci/flake-parts";
     rcu.url = "github:rszamszur/pkg-rcu";
     b3.url = "github:rszamszur/b3-flake";
@@ -49,6 +50,7 @@
       sops-nix,
       comin,
       zen-browser,
+      fastapi-mvc,
       flake-parts,
       rcu,
       b3,
@@ -76,9 +78,10 @@
           packages = {
             rcu = rcu.packages.${system}.rcu;
             b3 = b3.packages.${system}.default;
+            fastapi-mvc = fastapi-mvc.packages.${system}.fastapi-mvc-312-app;
           };
           overlayAttrs = {
-            inherit (config.packages) rcu b3;
+            inherit (config.packages) rcu b3 fastapi-mvc;
             inherit (inputs.hyprsplit.packages.${system}) hyprsplitlua;
             nix-utils = nix-utils.lib;
             zen-browser = zen-browser.packages.${system}.default;
