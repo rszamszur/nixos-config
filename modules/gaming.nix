@@ -47,10 +47,6 @@ in
 
     environment.systemPackages = [
       pkgs.moonlight-qt
-      (pkgs.writeShellScriptBin "steam-fixed" ''
-        exec ${pkgs.util-linux}/bin/setpriv --inh-caps=-all --ambient-caps=-all \
-          steam "$@"
-      '')
     ];
 
     ###########################
