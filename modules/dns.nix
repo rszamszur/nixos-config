@@ -17,6 +17,7 @@ in
     services.dnsmasq = {
       enable = true;
       settings.server = [
+        "/wan.szamszur.cloud/8.8.8.8"
         "/szamszur.cloud/192.168.10.5"
         (lib.mkIf cfg.puqu.enable "/puqu.io/192.168.25.5")
       ];
