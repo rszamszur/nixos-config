@@ -5,14 +5,14 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-utils = {
       url = "github:rszamszur/nix-utils";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager-unstable = {
@@ -310,7 +310,7 @@
                 home = {
                   username = "coder";
                   homeDirectory = "/home/coder";
-                  stateVersion = "26.05";
+                  stateVersion = "26.11";
                 };
               }
             ];
@@ -324,7 +324,7 @@
                 home = {
                   username = "rszamszur";
                   homeDirectory = "/home/rszamszur";
-                  stateVersion = "26.05";
+                  stateVersion = "26.11";
                 };
               }
             ];

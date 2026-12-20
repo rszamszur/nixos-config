@@ -51,7 +51,7 @@ in
       {
 
         home = {
-          stateVersion = lib.attrByPath [ "system" "stateVersion" ] "26.05" config;
+          stateVersion = lib.attrByPath [ "system" "stateVersion" ] "26.11" config;
           packages = [
             pkgs.nmap
             pkgs.zip
