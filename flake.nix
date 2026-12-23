@@ -126,7 +126,6 @@
         };
         overlays = {
           poetry2nix = import ./overlays/poetry2nix.nix;
-          ncps = import ./overlays/ncps.nix;
         };
         nixosConfigurations = {
           fenrir = inputs.nixpkgs.lib.nixosSystem {
@@ -202,7 +201,6 @@
               {
                 nixpkgs.overlays = [
                   self.overlays.default
-                  self.overlays.ncps
                   comin.overlays.default
                 ];
               }

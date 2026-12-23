@@ -5,10 +5,6 @@
   ...
 }:
 {
-  imports = [
-    ./ncps.nix
-  ];
-  disabledModules = [
-    "services/networking/ncps.nix"
-  ];
+  imports = [ ];
+  disabledModules = [ ];
 }
