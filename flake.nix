@@ -133,7 +133,10 @@
             system = "x86_64-linux";
             modules = [
               {
-                nixpkgs.overlays = [ self.overlays.default ];
+                nixpkgs.overlays = [
+                  self.overlays.default
+                  comin.overlays.default
+                ];
               }
               ./hosts/fenrir/hardware-configuration.nix
               ./hosts/fenrir/configuration.nix
@@ -200,6 +203,7 @@
                 nixpkgs.overlays = [
                   self.overlays.default
                   self.overlays.ncps
+                  comin.overlays.default
                 ];
               }
               ./hosts/nixgard/hardware-configuration.nix
@@ -240,7 +244,10 @@
                 system = "x86_64-linux";
                 modules = [
                   {
-                    nixpkgs.overlays = [ self.overlays.default ];
+                    nixpkgs.overlays = [
+                      self.overlays.default
+                      comin.overlays.default
+                    ];
                   }
                   ./hosts/tyr/configuration.nix
                   {
