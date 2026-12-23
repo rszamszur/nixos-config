@@ -95,17 +95,11 @@
     enable = true;
     ollama = {
       package = pkgs-unstable.ollama;
-      loadModels = [
-        "gpt-oss:20b"
-        "gemma3:27b-it-q8_0"
-        "llama3.3:70b"
-        "qwen3.5:35b"
-      ];
       user = "ollama";
       home = "/data/ollama";
     };
     open-webui = {
-      package = pkgs-unstable.open-webui;
+      package = pkgs.my-open-webui;
       stateDir = "/data/open-webui";
       environment = {
         FRONTEND_BUILD_DIR = "${config.services.open-webui.stateDir}/build";

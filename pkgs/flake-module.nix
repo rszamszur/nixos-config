@@ -72,6 +72,16 @@
             gitUpdater
             ;
         };
+        my-open-webui = pkgs.callPackage ./by-name/open-webui {
+          inherit lib;
+          inherit (pkgs)
+            buildNpmPackage
+            fetchFromGitHub
+            python3Packages
+            nixosTests
+            fetchurl
+            ;
+        };
       };
       overlayAttrs = {
         inherit (config.packages)
@@ -80,6 +90,7 @@
           coder-mainline
           coder-stable
           my-portfolio
+          my-open-webui
           ;
       };
     };
