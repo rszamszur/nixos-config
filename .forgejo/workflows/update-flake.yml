@@ -13,7 +13,7 @@ jobs:
       - name: Install Nix
         uses: https://git.szamszur.cloud/upstream-actions/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
       - name: Update flake.lock
-        uses: https://git.szamszur.cloud/actions/update-flake-lock-forgejo@main
+        uses: https://git.szamszur.cloud/local-actions/update-flake-lock-forgejo@main
         with:
           pr-title: "Update flake.lock"
           pr-assignees: rszamszur
@@ -24,7 +24,7 @@ jobs:
           pr-labels: |
             Kind/Dependencies
           pr-body: |
-            Automated changes by the [update-flake-lock-forgejo](https://git.szamszur.cloud/actions/update-flake-lock-forgejo) GitHub Action.
+            Automated changes by the [update-flake-lock-forgejo](https://git.szamszur.cloud/local-actions/update-flake-lock-forgejo) GitHub Action.
             ```
             {{ env.GIT_COMMIT_MESSAGE }}
             ```
