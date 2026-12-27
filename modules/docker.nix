@@ -26,7 +26,11 @@ in
   config = lib.mkIf cfg.enable {
     virtualisation.docker = {
       enable = true;
-      storageDriver = "btrfs";
+      # Use btrfs subvolumes/snapshots for images when / is on btrfs.
+      storageDriver = lib.mkIf (config.fileSystems."/".fsType or null == "btrfs") "btrfs";
+      daemon.settings = {
+        data-root = "/docker/daemon";
+      };
     };
 
     hardware.nvidia-container-toolkit.enable = cfg.enableNvidia;
