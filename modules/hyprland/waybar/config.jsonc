@@ -262,11 +262,10 @@
   
     "network": {
       "interval": 5,
-      "on-click": "nmtui",
+      "on-click": "alacritty -e nmtui",
       "format-wifi": "",
       "format-ethernet": "",
       "format-disconnected": "",
-      "format-alt": "",
       "tooltip-format": "{ipaddr}/{cidr}",
       "tooltip-format-ethernet": "{ifname}",
       "tooltip-format-wifi": "{essid} ({signalStrength}%)",
@@ -337,7 +336,7 @@
       },
   
       "tooltip-format": "Device: {desc}",
-      "on-click": "pavucontrol",
+      "on-click": "pwvucontrol",
       "min-length": 6,
       "max-length": 6
     },
