@@ -23,7 +23,7 @@ let
         datasets = prev.datasets_3;
       };
 
-      pydantic-monty = prev.pydantic-monty;
+      pydantic-monty = prev.pydantic-monty_1;
     }
   );
 

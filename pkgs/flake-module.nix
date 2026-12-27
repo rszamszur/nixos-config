@@ -77,10 +77,10 @@
           inherit (pkgs)
             buildNpmPackage
             fetchFromGitHub
-            python3Packages
             nixosTests
             fetchurl
             ;
+          python3Packages = pkgs.python314Packages;
         };
       };
       overlayAttrs = {
