@@ -14,21 +14,21 @@ let
 
   channels = {
     stable = {
-      version = "2.28.6";
+      version = "2.39.9";
       hash = {
-        x86_64-linux = "sha256-OBnEOR6uNCzfsnWIQupSN9JMykNbrojrkb5lcPXL1W8=";
-        x86_64-darwin = "sha256-ixI5BPxq7spPk1Un6eYVke+IkhqoIxTqDTXo5FehaEk=";
-        aarch64-linux = "sha256-w+5PMff13nUp7jAYGSQlozShWqjsF+NLKQiquxD07wc=";
-        aarch64-darwin = "sha256-nrx0Z1NdzkeQbeWzwOhpATIYnCCucG5lKRoUaRVjiQE=";
+        x86_64-linux = "sha256-xQkuqVbRZ7M3vTYV4az358I3yqZUXID6nOFv8XKSj2w=";
+        x86_64-darwin = "sha256-P/ExK2CoGHpkFFIz0f0c+ILbNsOhB74dqOIhNYJxNU0=";
+        aarch64-linux = "sha256-zXHGVC9IPJtl2IMjwqgKwAqKojDrHJI6ZJfRxCesWQs=";
+        aarch64-darwin = "sha256-NELtuoE8YW0Q7dBu9yCbxw6L15XRiFtrKle7pFW4UKE=";
       };
     };
     mainline = {
-      version = "2.29.1";
+      version = "2.40.4";
       hash = {
-        x86_64-linux = "sha256-LxYADRdkiIsvHBaMy+MtJuUo8p5MLDKDL6pMtHaqokw=";
-        x86_64-darwin = "sha256-OwZpCTjEVzTu4M9jf0vOuTuiyn66qRc/pEO/DLD8pvg=";
-        aarch64-linux = "sha256-hNPimwzopC2Hj8i0I6KJAtvKXANACpmcN+onGvAaMvc=";
-        aarch64-darwin = "sha256-AuNFtvnG40Toll/hmEXeGuV6ZcxfuVuUTFqdtTLXRn8=";
+        x86_64-linux = "sha256-N9ypdlGFRnAlla51jb25Yg/Llati7nlRvA79oAndPYo=";
+        x86_64-darwin = "sha256-khXIw1uMF9ZITUx+ruZQ1PV83ZLLqSqx9UC3rHcFuxA=";
+        aarch64-linux = "sha256-Kz8w+qrV1gdwtOt7ZMjeBGkaHSld04iBC8z1oWIAmAQ=";
+        aarch64-darwin = "sha256-h4vR3WWA6T9mHMTwDXUR5jAGIThbXyx1jnd9gDosr30=";
       };
     };
   };
