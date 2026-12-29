@@ -39,12 +39,6 @@ in
   sops.age.keyFile = "/root/.config/age/sops/key.txt";
   sops.age.sshKeyPaths = [ "/root/.ssh/id_ed25519" ];
   sops.age.generateKey = true;
-  sops.secrets.gh-runners-token = {
-    sopsFile = ./secrets/gh-runners.yaml;
-    restartUnits = lib.mapAttrsToList (
-      n: _: "github-runner-${n}.service"
-    ) config.my.github-runners.runners;
-  };
   sops.secrets.forgejo-runners-token = {
     sopsFile = ./secrets/forgejo-runners.yaml;
     restartUnits = lib.mapAttrsToList (
@@ -73,39 +67,6 @@ in
   my.bash.enable = true;
   my.vim.enable = true;
   my.podman.enable = true;
-  my.github-runners = {
-    enable = true;
-    runners = {
-      nixos-config = {
-        replace = true;
-        name = "${config.networking.hostName}";
-        url = "https://github.com/rszamszur/nixos-config";
-        tokenFile = config.sops.secrets.gh-runners-token.path;
-        extraLabels = [
-          "nixos"
-          config.networking.hostName
-        ];
-        extraPackages = [
-          pkgs.cachix
-          pkgs.git
-        ];
-      };
-      nix-utils = {
-        replace = true;
-        name = "${config.networking.hostName}";
-        url = "https://github.com/rszamszur/nix-utils";
-        tokenFile = config.sops.secrets.gh-runners-token.path;
-        extraLabels = [
-          "nixos"
-          config.networking.hostName
-        ];
-        extraPackages = [
-          pkgs.cachix
-          pkgs.git
-        ];
-      };
-    };
-  };
   my.forgejo-runners = {
     enable = true;
     runners = {
