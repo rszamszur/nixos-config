@@ -73,13 +73,16 @@
 
     git = {
       enable = true;
-      userName = "Radosław Szamszur";
-      userEmail = "github@rsd.sh";
-      extraConfig = {
+      settings = {
+        user = {
+          name = "Radosław Szamszur";
+          email = "github@rsd.sh";
+        };
         init = {
           defaultBranch = "master";
         };
         core = {
+          commentchar = "$";
           editor = "vim";
         };
       };
